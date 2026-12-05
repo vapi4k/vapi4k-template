@@ -24,3 +24,6 @@ Makefile shortcuts: `make build`, `make jar`, `make run-jar`, `make build-docker
 - **JVM 21**: pinned in *both* `build.gradle.kts` (`jvmToolchain`) and `system.properties` (Heroku). Changing one
   without the other breaks Heroku deploys.
 - **Version catalog**: update dependency versions in `gradle/libs.versions.toml`, not in `build.gradle.kts`.
+- **Gradle wrapper version**: `gradle-wrapper` in `libs.versions.toml` (read by `make upgrade-wrapper`) must match
+  `distributionUrl` in `gradle/wrapper/gradle-wrapper.properties`. Dependabot only bumps the latter; CI fails until the
+  catalog is synced.
