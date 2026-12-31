@@ -2,7 +2,7 @@
 gradle-wrapper = "9.9.4"
 jvm = "21"
 kotlin = "2.5.0"
-ktor = "3.6.2"
+ktor = "3.6.3"
 versions = "0.67.0"
 vapi4k = "1.8.2"
 
