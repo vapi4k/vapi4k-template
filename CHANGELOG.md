@@ -8,6 +8,32 @@ As of **1.2.0**, the template is versioned independently of the bundled
 the Vapi4k version it ships. Earlier entries (**1.7.0** and below) mirror the
 bundled Vapi4k library version.
 
+## [1.3.0][1.3.0-2026] - 2026-12-31
+
+Maintenance release. Ships **Vapi4k 1.9.0**, **Ktor 3.6.3**, **Kotlin 2.5.0**,
+and the **Gradle 9.9.4** wrapper.
+
+### Added
+- The CI workflow fails when `gradle-wrapper` in `gradle/libs.versions.toml`
+  does not match the version in `gradle-wrapper.properties`. Dependabot updates
+  only the latter, and a stale catalog entry would make `make upgrade-wrapper`
+  downgrade the wrapper.
+
+### Changed
+- Vapi4k upgraded to **1.9.0**; Ktor to **3.6.3**; Kotlin to **2.5.0**. Vapi4k
+  1.9.0 moves to common-utils 6.x, which is not binary compatible with 5.x.
+- Gradle wrapper upgraded to **9.9.4**.
+- Gradle versions plugin upgraded to **0.67.0**.
+- CI workflow actions upgraded to setup-java **v6.3.0** and gradle/actions
+  **v6.5.0**.
+- `CLAUDE.md` documents keeping the two Gradle wrapper versions in sync.
+- Documentation refreshed to match the shipped dependency versions
+  (`README.md`, `llms.txt`).
+
+### Security
+- Vapi4k 1.9.0 brings in PostgreSQL JDBC **42.7.15**, a security release, through
+  `vapi4k-dbms`.
+
 ## [1.2.2] - 2026-10-13
 
 Maintenance release. Ships **Vapi4k 1.8.2**, **Ktor 3.6.0**, **Kotlin 2.4.21**,
@@ -172,7 +198,8 @@ Ships **Vapi4k 1.8.0**, **Ktor 3.5.1**, **Kotlin 2.4.0**, and the **Gradle
 ### Changed
 - Vapi4k pinned to **1.1.0**; Ktor upgraded to **3.0.1**; Kotlin **2.0.20**.
 
-[1.2.2]: https://github.com/vapi4k/vapi4k-template/compare/d49faf8...HEAD
+[1.3.0-2026]: https://github.com/vapi4k/vapi4k-template/compare/480a510...HEAD
+[1.2.2]: https://github.com/vapi4k/vapi4k-template/compare/d49faf8...480a510
 [1.2.1]: https://github.com/vapi4k/vapi4k-template/compare/e25364c...d49faf8
 [1.2.0-2026]: https://github.com/vapi4k/vapi4k-template/compare/8b86ea6...e25364c
 [1.7.0]: https://github.com/vapi4k/vapi4k-template/compare/c16fbbf...8b86ea6
